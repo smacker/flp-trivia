@@ -51,7 +51,6 @@ export function HostView({ sessionId, participantName }: HostViewProps) {
           <div className="flex justify-between items-center mb-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900">Host View</h1>
-              <p className="text-gray-600">Welcome, {participantName}</p>
             </div>
             <button
               onClick={resetGame}
@@ -88,6 +87,13 @@ export function HostView({ sessionId, participantName }: HostViewProps) {
                   </p>
                 </button>
               </div>
+              <div className="mt-8 flex justify-center">
+                <img
+                  src="/images/qr-code.png"
+                  alt="Join QR Code"
+                  className="w-64 h-64 rounded-lg shadow-lg"
+                />
+              </div>
             </div>
           )}
 
@@ -108,6 +114,15 @@ export function HostView({ sessionId, participantName }: HostViewProps) {
           )}
         </div>
       </div>
+
+      {/* Small QR code in bottom-left corner when not in waiting state */}
+      {gameState.currentActivity !== 'waiting' && (
+        <img
+          src="/images/qr-code.png"
+          alt="Join QR Code"
+          className="fixed bottom-4 left-4 w-32 h-32 rounded-lg shadow-lg opacity-80 hover:opacity-100 transition-opacity"
+        />
+      )}
     </div>
   );
 }
